@@ -11,6 +11,12 @@
     #define DEBUG_POINTS(x) ((void)0)
 #endif
 
+#if false
+    #define DEBUG_AGENT_POINTS(x) std::cout << x << std::endl
+#else
+    #define DEBUG_AGENT_POINTS(x) ((void)0)
+#endif
+
 bool Game::play(std::mt19937& rng)
 {
     int round = 0;
@@ -29,6 +35,9 @@ bool Game::play(std::mt19937& rng)
             chooseShirt(agents[i], agents[i + 1], round);
             updateShirtPoints(aShirt, agents[i].shirt());
             updateShirtPoints(bShirt, agents[i+1].shirt());
+
+            DEBUG_AGENT_POINTS("\n   Agent A Blue : " << agents[i].bluePoints() << " Red : " << agents[i].redPoints() << "\n");
+            DEBUG_AGENT_POINTS("\n   Agent B Blue : " << agents[i+1].bluePoints() << " Red : " << agents[i+1].redPoints() << "\n");
             DEBUG_POINTS("After \n Agent A: " << agents[i].shirt() << "  Agent B: " << agents[i+1].shirt() << "\n"
                          << " Blue Points: " << m_blue << "  Red Points: " << m_red << "\n");
         }

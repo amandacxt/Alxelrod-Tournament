@@ -14,4 +14,7 @@ namespace strategies
 
     /* Choose the most frequent color used by other agents */
     void runSimpleMajority(Agent& a, Agent& b);
+
+    /* Choose the colors with which the agent matched the most with other agents*/
+    void runAccumulatedResponse(Agent& a, Agent& b);
 };

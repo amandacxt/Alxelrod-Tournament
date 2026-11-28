@@ -19,8 +19,8 @@
 namespace
 {
 
-const size_t AGENTS  = 5;
-const size_t ROUNDS = 100;
+const size_t AGENTS  = 100;
+const size_t ROUNDS = 1000;
 const size_t SEED = 42;
 
 
@@ -43,7 +43,7 @@ int main(int argc, char ** argv)
 {
     std::mt19937 rng(SEED);
 
-    auto game = Game(ROUNDS, AGENTS, StrategyName::SIMPLE_MAJORITY);
+    auto game = Game(ROUNDS, AGENTS, StrategyName::ACCUMULATED_RESPONSE);
     auto consensus = game.play(rng);
 
     return 0;

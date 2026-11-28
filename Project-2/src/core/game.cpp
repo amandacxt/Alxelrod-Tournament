@@ -74,7 +74,7 @@ std::vector<Agent> Game::createAgents(std::mt19937& rng)
     {
         auto agent = Agent(i);
         auto shirt = getShirtRandom(0.5, rng);
-        auto isStubborn = getStubbornessRandom(0.1, rng);
+        auto isStubborn = getStubbornessRandom(0.05, rng);
         
         if (isStubborn && shirt == Shirt::BLUE) 
         {

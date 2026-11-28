@@ -1,0 +1,17 @@
+#pragma once
+
+#include <vector>
+
+#include "../shared/strategyName.h"
+#include "../shared/agent.h"
+
+namespace strategies 
+{
+    void makeDecision(Agent& a,
+                      Agent& b,
+                      StrategyName strategy,
+                      int round);
+
+    /* Choose the most frequent color used by other agents */
+    void runSimpleMajority(Agent& a, Agent& b);
+};

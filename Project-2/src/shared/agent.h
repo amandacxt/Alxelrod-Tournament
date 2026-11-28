@@ -11,21 +11,26 @@
 class Agent
 {
   public:
-    Agent(int id, StrategyName strategy) : m_id(id), m_strategy(strategy)
+    Agent(int id) : m_id(id)
     {
-        m_shirt = rand() / (double)RAND_MAX < 0.5 ?  m_shirt = Shirt::BLUE : m_shirt = Shirt::RED;
     };
 
     int id() const { return m_id; }
 
-    void changeShirt() { m_shirt == Shirt::RED ? m_shirt = Shirt::BLUE : m_shirt = Shirt::RED; }
-    void changeStrategy(StrategyName strategy) { m_strategy = strategy; }
+    Shirt shirt() const { return m_shirt; }
+    int bluePoints() const { return m_blue; }
+    int redPoints() const { return m_red; }
+
+    void changeShirt(Shirt shirt) { m_shirt = shirt; }
+
+    void addBluePoint() { ++m_blue; }
+    void addRedPoint() { ++m_red; }
 
   private:
     int m_id;
-
-    StrategyName m_strategy;
     Shirt m_shirt;
+    int m_blue; // number of blue shirts seen so far
+    int m_red;  // number of red shirts seen so far
 
-    std::vector<Round> m_rounds;
+    std::vector<Round> m_history;
 };

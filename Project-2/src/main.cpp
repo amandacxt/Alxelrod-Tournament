@@ -1,25 +1,27 @@
 // -------------------------------------------
-// The program handles the prisoner's dilemma,
-// a classic concept in game theory showing why two rational people might not cooperate,
-// even when it is in their best interest to do so.
-// It was created as the second project of the POA subject,
+//
 // Master Imagine, Universite de Montpellier
 // Guimaraes Caixeta Silva Amanda, 2026
 // -------------------------------------------
 
+#include "shared/strategyName.h"
+
 #include <algorithm>
 #include <iostream>
 #include <cstdlib>
-#include <ctime>
+#include <random>
 #include <string>
 #include <vector>
+
+#include "core/game.h"
 
 
 namespace
 {
 
-const size_t TOURS  = 5;
-const size_t ROUNDS = 200;
+const size_t AGENTS  = 5;
+const size_t ROUNDS = 10;
+const size_t SEED = 42;
 
 
 void printUsage(const char* program)
@@ -39,10 +41,10 @@ void printUsage(const char* program)
 
 int main(int argc, char ** argv)
 {
-    const unsigned int SEED = 42;
-    srand(SEED);
+    std::mt19937 rng(SEED);
 
-    
+    auto game = Game(ROUNDS, AGENTS, StrategyName::SIMPLE_MAJORITY);
+    auto consensus = game.play(rng);
 
     return 0;
 }

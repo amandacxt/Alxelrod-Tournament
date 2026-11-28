@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <random>
 
 
 enum Shirt
@@ -8,6 +9,12 @@ enum Shirt
     RED,
     BLUE,
 };
+
+static Shirt getShirtRandom(double probability, std::mt19937& rng)
+{
+    std::uniform_real_distribution<double> U(0.0, 1.0);
+    return U(rng) < probability ? Shirt::BLUE : Shirt::RED;
+}
 
 inline std::ostream& operator<<(std::ostream& os, Shirt s)
 {

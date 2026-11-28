@@ -24,7 +24,7 @@ class Game
   private:
     std::vector<Agent> createAgents(std::mt19937& rng);
 
-    void chooseShirt(Agent& a, Agent& b, int round);
+    void chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng);
     void updateShirtPoints(Shirt before, Shirt now);
 
     bool consensus() { return m_blue == 0 || m_red == 0 ? true : false; }

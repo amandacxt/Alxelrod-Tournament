@@ -9,18 +9,25 @@
 #include <algorithm>
 #include <iostream>
 #include <cstdlib>
+#include <ostream>
 #include <random>
 #include <string>
 #include <vector>
 
 #include "core/game.h"
 
+#if false
+    #define DEBUG_RESULT(x) std::cout << x << std::endl
+#else
+    #define DEBUG_RESULT(x) ((void)0)
+#endif
+
 
 namespace
 {
 
 const size_t AGENTS  = 100;
-const size_t ROUNDS = 1000;
+const size_t ROUNDS = 100;
 const size_t SEED = 42;
 
 
@@ -43,8 +50,19 @@ int main(int argc, char ** argv)
 {
     std::mt19937 rng(SEED);
 
-    auto game = Game(ROUNDS, AGENTS, StrategyName::ACCUMULATED_RESPONSE);
-    auto consensus = game.play(rng);
+    auto c = 0;
+    auto notc = 0;
+
+    for (auto i = 0; i < 100; i++)
+    {
+        //std::cout << "NEW RUN" <<std::endl;
+        auto game = Game(ROUNDS, AGENTS, StrategyName::ACCUMULATED_RESPONSE);
+        auto consensus = game.play(rng);
+
+        consensus ? ++c : ++notc;
+    }
+
+    DEBUG_RESULT("\n   Final Result : \nConsensus " << c << " No Consensus : " << notc << "\n");
 
     return 0;
 }

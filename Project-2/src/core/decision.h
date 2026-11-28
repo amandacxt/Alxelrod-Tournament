@@ -10,6 +10,7 @@ namespace strategies
     void makeDecision(Agent& a,
                       Agent& b,
                       StrategyName strategy,
+                      std::mt19937& rng,
                       int round);
 
     /* Choose the most frequent color used by other agents */

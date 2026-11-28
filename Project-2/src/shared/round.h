@@ -16,6 +16,11 @@ static Shirt getShirtRandom(double probability, std::mt19937& rng)
     return U(rng) < probability ? Shirt::BLUE : Shirt::RED;
 }
 
+static Shirt opposite(Shirt s)
+{
+    return s == Shirt::RED ? Shirt::BLUE : Shirt::RED;
+}
+
 inline std::ostream& operator<<(std::ostream& os, Shirt s)
 {
     switch (s)

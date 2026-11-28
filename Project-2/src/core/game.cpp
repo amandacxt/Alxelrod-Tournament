@@ -24,15 +24,15 @@ bool Game::play(std::mt19937& rng)
 
     while (!consensus() && round < m_rounds) 
     {
-        DEBUG_POINTS("-------------- Round : " << round << "-----------\n");
+        DEBUG_AGENT_POINTS("-------------- Round : " << round << "-----------\n");
         std::shuffle(agents.begin(), agents.end(), rng);
 
         for (int i = 0; i + 1 < m_nAgents; i += 2) 
         {
             auto aShirt = agents[i].shirt();
             auto bShirt = agents[i+1].shirt();
-            DEBUG_POINTS("Before \n Agent A: " << aShirt << "  Agent B: " << bShirt << "\n");
-            chooseShirt(agents[i], agents[i + 1], round);
+            DEBUG_AGENT_POINTS("Before \n Agent A: " << aShirt << "  Agent B: " << bShirt << "\n");
+            chooseShirt(agents[i], agents[i + 1], round, rng);
             updateShirtPoints(aShirt, agents[i].shirt());
             updateShirtPoints(bShirt, agents[i+1].shirt());
 
@@ -42,6 +42,18 @@ bool Game::play(std::mt19937& rng)
                          << " Blue Points: " << m_blue << "  Red Points: " << m_red << "\n");
         }
         ++round;
+    }
+
+
+    DEBUG_POINTS("-------------- Final Round : " << round << "-----------\n");
+
+    if (m_blue > m_red)
+    {
+        DEBUG_POINTS(" BLUE WIN " << m_blue << "\n");
+    }
+    if (m_blue < m_red)
+    {
+        DEBUG_POINTS(" RED WIN " << m_red << "\n");
     }
     
     return consensus();
@@ -59,12 +71,14 @@ std::vector<Agent> Game::createAgents(std::mt19937& rng)
         agents.push_back(agent);
     }
 
+    DEBUG_POINTS(" START BLUE : " << m_blue << " START RED : " << m_red << "\n");
+
     return agents;
 }
 
-void Game::chooseShirt(Agent& a, Agent& b, int round)
+void Game::chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng)
 {
-    strategies::makeDecision(a, b, m_strategy, round);
+    strategies::makeDecision(a, b, m_strategy, rng, round);
 }
 
 void Game::updateShirtPoints(Shirt before, Shirt now)

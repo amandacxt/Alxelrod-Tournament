@@ -1,5 +1,6 @@
 #pragma once
 
+#include <climits>
 #include <cstddef>
 #include <random>
 #include <tuple>
@@ -13,24 +14,25 @@
 class Game
 {
   public: 
-    Game(int rounds, int nAgents, StrategyName strategy, double theta = 0.0) :
+    Game(int rounds, int nAgents, StrategyName strategy, Modification mode = Modification::NONE, double theta = 0.0) :
         m_rounds(rounds),
         m_nAgents(nAgents),
         m_strategy(strategy),
+        m_mode(mode),
         m_theta(theta)
     {};
 
-    bool play(std::mt19937& rng);
+    bool play(std::mt19937& rng, int keepMemoryFor = INT_MAX);
 
   private:
     std::vector<Agent> createAgents(std::mt19937& rng);
 
-    void chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng);
+    void chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng, bool looseMemory);
     void updateShirtPoints(Shirt before, Shirt now);
 
     bool consensus() 
     { 
-      if (m_strategy == StrategyName::STUBBORN) 
+      if (m_mode == Modification::STUBBORN) 
       {
           if (m_blue + m_redStubborns == m_nAgents)
             return true;
@@ -58,4 +60,5 @@ class Game
     double m_theta; // Threshold
 
     StrategyName m_strategy;
+    Modification m_mode;
 };

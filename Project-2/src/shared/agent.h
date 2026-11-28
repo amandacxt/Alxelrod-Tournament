@@ -31,6 +31,8 @@ class Agent
     void removeBluePoint() { --m_blue; }
     void removeRedPoint() { --m_red; }
 
+    void clearPoints() { m_blue = 0; m_red = 0; }
+
   private:
     int m_id;
     Shirt m_shirt;

@@ -56,8 +56,8 @@ int main(int argc, char ** argv)
     for (auto i = 0; i < 100; i++)
     {
         //std::cout << "NEW RUN" <<std::endl;
-        auto game = Game(ROUNDS, AGENTS, StrategyName::THRESHOLD, 0.5);
-        auto consensus = game.play(rng);
+        auto game = Game(ROUNDS, AGENTS, StrategyName::ACCUMULATED_RESPONSE, Modification::MEMORY_LOSS);
+        auto consensus = game.play(rng, 10);
 
         consensus ? ++c : ++notc;
     }

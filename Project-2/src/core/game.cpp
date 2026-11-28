@@ -5,7 +5,7 @@
 
 #include "decision.h"
 
-#if true
+#if false
     #define DEBUG_POINTS(x) std::cout << x << std::endl
 #else
     #define DEBUG_POINTS(x) ((void)0)
@@ -17,7 +17,7 @@
     #define DEBUG_AGENT_POINTS(x) ((void)0)
 #endif
 
-bool Game::play(std::mt19937& rng)
+bool Game::play(std::mt19937& rng, int keepMemoryFor)
 {
     int round = 0;
     auto agents = createAgents(rng);
@@ -33,7 +33,13 @@ bool Game::play(std::mt19937& rng)
             auto bShirt = agents[i+1].shirt();
             DEBUG_AGENT_POINTS("Before \n Agent A: " << aShirt << "  Agent B: " << bShirt << "\n");
 
-            chooseShirt(agents[i], agents[i + 1], round, rng);
+            bool looseMemory = false;
+            if (round + 1 == keepMemoryFor)
+            {
+                looseMemory = true;
+            }
+
+            chooseShirt(agents[i], agents[i + 1], round, rng, looseMemory);
             updateShirtPoints(aShirt, agents[i].shirt());
             updateShirtPoints(bShirt, agents[i+1].shirt());
 
@@ -92,9 +98,9 @@ std::vector<Agent> Game::createAgents(std::mt19937& rng)
     return agents;
 }
 
-void Game::chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng)
+void Game::chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng, bool looseMemory)
 {
-    strategies::makeDecision(a, b, m_strategy, rng, round, m_theta);
+    strategies::makeDecision(a, b, m_strategy, m_mode, rng, looseMemory, m_theta);
 }
 
 void Game::updateShirtPoints(Shirt before, Shirt now)

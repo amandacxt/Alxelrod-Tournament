@@ -6,21 +6,18 @@
 #include "decision.h"
 
 #if false
-    #define DEBUG_POINTS(x) std::cout << x << std::endl
-#else
-    #define DEBUG_POINTS(x) ((void)0)
-#endif
-
-#if false
     #define DEBUG_AGENT_POINTS(x) std::cout << x << std::endl
 #else
     #define DEBUG_AGENT_POINTS(x) ((void)0)
 #endif
 
-bool Game::play(std::mt19937& rng, int keepMemoryFor)
+bool Game::play(std::mt19937& rng, std::string& log, int keepMemoryFor)
 {
     int round = 0;
     auto agents = createAgents(rng);
+
+    const int startBlue = m_blue;
+    const int startRed  = m_red;
 
     while (!consensus() && round < m_rounds) 
     {
@@ -34,7 +31,7 @@ bool Game::play(std::mt19937& rng, int keepMemoryFor)
             DEBUG_AGENT_POINTS("Before \n Agent A: " << aShirt << "  Agent B: " << bShirt << "\n");
 
             bool looseMemory = false;
-            if (round + 1 == keepMemoryFor)
+            if ((round + 1) % keepMemoryFor == 0)
             {
                 looseMemory = true;
             }
@@ -53,18 +50,20 @@ bool Game::play(std::mt19937& rng, int keepMemoryFor)
         ++round;
     }
 
+    const char* winner = m_blue > m_red ? "BLUE" : (m_red > m_blue ? "RED" : "-");
 
-    DEBUG_POINTS("-------------- Final Round : " << round << "-----------\n");
+    log += "rounds=" + std::to_string(round)
+        + " winner=" + winner
+        + " start=" + std::to_string(startBlue) + "/" + std::to_string(startRed)
+        + " final=" + std::to_string(m_blue) + "/" + std::to_string(m_red);
 
-    if (m_blue > m_red)
+    if (m_mode == Modification::STUBBORN)
     {
-        DEBUG_POINTS(" BLUE WIN " << m_blue << "\n");
+        log += " stubborn=" + std::to_string(m_blueStubborns) + "/" + std::to_string(m_redStubborns);
     }
-    if (m_blue < m_red)
-    {
-        DEBUG_POINTS(" RED WIN " << m_red << "\n");
-    }
-    
+
+    log += consensus() ? " consensus=yes\n" : " consensus=no\n";
+
     return consensus();
 }
 
@@ -91,9 +90,6 @@ std::vector<Agent> Game::createAgents(std::mt19937& rng)
         shirt == Shirt::BLUE ? ++m_blue : ++m_red;
         agents.push_back(agent);
     }
-
-    DEBUG_POINTS(" N BLUE STUBBORNS : " << m_blueStubborns << " N RED STUBBORNS : " << m_redStubborns << "\n");
-    DEBUG_POINTS(" START BLUE : " << m_blue << " START RED : " << m_red << "\n");
 
     return agents;
 }

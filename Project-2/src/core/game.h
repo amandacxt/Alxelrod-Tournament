@@ -22,7 +22,7 @@ class Game
         m_theta(theta)
     {};
 
-    bool play(std::mt19937& rng, int keepMemoryFor = INT_MAX);
+    bool play(std::mt19937& rng, std::string& log, int keepMemoryFor = INT_MAX);
 
   private:
     std::vector<Agent> createAgents(std::mt19937& rng);

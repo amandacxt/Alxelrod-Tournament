@@ -20,7 +20,7 @@ namespace
 {
 
 const size_t AGENTS  = 5;
-const size_t ROUNDS = 10;
+const size_t ROUNDS = 100;
 const size_t SEED = 42;
 
 

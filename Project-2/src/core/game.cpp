@@ -16,7 +16,7 @@ bool Game::play(std::mt19937& rng)
     int round = 0;
     auto agents = createAgents(rng);
 
-    while (!consensus() || round < m_rounds) 
+    while (!consensus() && round < m_rounds) 
     {
         DEBUG_POINTS("-------------- Round : " << round << "-----------\n");
         std::shuffle(agents.begin(), agents.end(), rng);

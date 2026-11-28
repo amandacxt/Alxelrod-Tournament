@@ -13,10 +13,11 @@
 class Game
 {
   public: 
-    Game(int rounds, int nAgents, StrategyName strategy) :
+    Game(int rounds, int nAgents, StrategyName strategy, double theta = 0.0) :
         m_rounds(rounds),
         m_nAgents(nAgents),
-        m_strategy(strategy)
+        m_strategy(strategy),
+        m_theta(theta)
     {};
 
     bool play(std::mt19937& rng);
@@ -53,6 +54,8 @@ class Game
     int m_red {0};
     int m_blueStubborns {0};
     int m_redStubborns {0};
+
+    double m_theta; // Threshold
 
     StrategyName m_strategy;
 };

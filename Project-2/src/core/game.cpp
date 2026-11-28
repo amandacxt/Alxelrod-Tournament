@@ -94,7 +94,7 @@ std::vector<Agent> Game::createAgents(std::mt19937& rng)
 
 void Game::chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng)
 {
-    strategies::makeDecision(a, b, m_strategy, rng, round);
+    strategies::makeDecision(a, b, m_strategy, rng, round, m_theta);
 }
 
 void Game::updateShirtPoints(Shirt before, Shirt now)

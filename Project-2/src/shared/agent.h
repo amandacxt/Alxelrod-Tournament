@@ -20,8 +20,10 @@ class Agent
     Shirt shirt() const { return m_shirt; }
     int bluePoints() const { return m_blue; }
     int redPoints() const { return m_red; }
+    bool isStubborn() const { return m_isStubborn; }
 
     void changeShirt(Shirt shirt) { m_shirt = shirt; }
+    void setSttuborn(bool sttuborn) { m_isStubborn = sttuborn; }
 
     void addBluePoint() { ++m_blue; }
     void addRedPoint() { ++m_red; }
@@ -34,6 +36,7 @@ class Agent
     Shirt m_shirt;
     int m_blue {0}; // number of blue shirts seen so far
     int m_red {0};  // number of red shirts seen so far
+    bool m_isStubborn;
 
     std::vector<Round> m_history;
 };

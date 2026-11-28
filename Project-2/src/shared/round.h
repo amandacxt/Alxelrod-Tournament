@@ -16,6 +16,12 @@ static Shirt getShirtRandom(double probability, std::mt19937& rng)
     return U(rng) < probability ? Shirt::BLUE : Shirt::RED;
 }
 
+static bool getStubbornessRandom(double probability, std::mt19937& rng)
+{
+    std::uniform_real_distribution<double> U(0.0, 1.0);
+    return U(rng) < probability ? true : false;
+}
+
 static Shirt opposite(Shirt s)
 {
     return s == Shirt::RED ? Shirt::BLUE : Shirt::RED;

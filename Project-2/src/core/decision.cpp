@@ -8,9 +8,50 @@ static void decideByPoints(Agent& p)
     if (p.bluePoints() > p.redPoints())
         p.changeShirt(Shirt::BLUE);
 
-    else if (p.bluePoints() < p.redPoints()) 
+    else if (p.bluePoints() < p.redPoints())
         p.changeShirt(Shirt::RED);
     // tie: keep the current color
+}
+
+static void setPointsForAccumulatedResponse(Agent& a, Agent& b)
+{
+    Shirt wornA =  a.shirt();
+    Shirt wornB = b.shirt();
+
+    if (wornA == wornB)
+    {
+        if(wornA == Shirt::BLUE)
+        {
+            a.addBluePoint();
+            b.addBluePoint();
+        }
+        else
+        {
+            a.addRedPoint();
+            b.addRedPoint();
+        }
+    }
+    else
+    {
+        if(wornA == Shirt::BLUE)
+        {
+            a.removeBluePoint();
+        }
+        else 
+        {
+            a.removeRedPoint();
+        }
+
+        if(wornB == Shirt::BLUE)
+        {
+            b.removeBluePoint();
+        }
+        else
+        {
+            b.removeRedPoint();
+        }
+    }
+
 }
 
 void strategies::makeDecision(Agent& a,
@@ -26,6 +67,9 @@ void strategies::makeDecision(Agent& a,
 
         case StrategyName::ACCUMULATED_RESPONSE:
             return strategies::runAccumulatedResponse(a, b);
+        
+        case StrategyName::STUBBORN:
+            return strategies::runStubborn(a, b);
 
         default:
             return;
@@ -41,47 +85,25 @@ void strategies::runSimpleMajority(Agent& a, Agent& b)
     decideByPoints(b);
 }
 
-
 void strategies::runAccumulatedResponse(Agent& a, Agent& b)
 {
-    Shirt wornA =  a.shirt();
-    Shirt wornB = b.shirt();
-
-    if (wornA == wornB) 
-    {
-        if(wornA == Shirt::BLUE)
-        {
-            a.addBluePoint();
-            b.addBluePoint();
-        }
-        else
-        {
-            a.addRedPoint();
-            b.addRedPoint();
-        }
-    }
-    else 
-    {
-        if(wornA == Shirt::BLUE)
-        {
-            a.removeBluePoint();
-        }
-        else 
-        {
-            a.removeRedPoint();
-        }
-
-        if(wornB == Shirt::BLUE)
-        {
-            b.removeBluePoint();
-        }
-        else 
-        {
-            b.removeRedPoint();
-        }
-    }
+    setPointsForAccumulatedResponse(a, b);
 
     decideByPoints(a);
     decideByPoints(b);
+}
 
+void strategies::runStubborn(Agent& a, Agent& b)
+{
+    setPointsForAccumulatedResponse(a, b);
+
+    if (!a.isStubborn())
+    {
+        decideByPoints(a);
+    }
+
+    if (!b.isStubborn())
+    {
+        decideByPoints(b);
+    }
 }

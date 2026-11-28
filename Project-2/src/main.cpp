@@ -16,7 +16,7 @@
 
 #include "core/game.h"
 
-#if false
+#if true
     #define DEBUG_RESULT(x) std::cout << x << std::endl
 #else
     #define DEBUG_RESULT(x) ((void)0)
@@ -27,7 +27,7 @@ namespace
 {
 
 const size_t AGENTS  = 100;
-const size_t ROUNDS = 100;
+const size_t ROUNDS = 1000;
 const size_t SEED = 42;
 
 
@@ -56,7 +56,7 @@ int main(int argc, char ** argv)
     for (auto i = 0; i < 100; i++)
     {
         //std::cout << "NEW RUN" <<std::endl;
-        auto game = Game(ROUNDS, AGENTS, StrategyName::ACCUMULATED_RESPONSE);
+        auto game = Game(ROUNDS, AGENTS, StrategyName::STUBBORN);
         auto consensus = game.play(rng);
 
         consensus ? ++c : ++notc;

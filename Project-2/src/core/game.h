@@ -27,7 +27,17 @@ class Game
     void chooseShirt(Agent& a, Agent& b, int round, std::mt19937& rng);
     void updateShirtPoints(Shirt before, Shirt now);
 
-    bool consensus() { return m_blue == 0 || m_red == 0 ? true : false; }
+    bool consensus() 
+    { 
+      if (m_strategy == StrategyName::STUBBORN) 
+      {
+          if (m_blue + m_redStubborns == m_nAgents)
+            return true;
+          if (m_red + m_blueStubborns == m_nAgents)
+            return true;
+          return false;
+      }
+      return m_blue == 0 || m_red == 0 ? true : false; }
 
     void addBluePoint() { ++m_blue; }
     void addRedPoint() { ++m_red; }
@@ -41,6 +51,8 @@ class Game
 
     int m_blue {0};
     int m_red {0};
+    int m_blueStubborns {0};
+    int m_redStubborns {0};
 
     StrategyName m_strategy;
 };

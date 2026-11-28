@@ -3,7 +3,8 @@
 enum StrategyName
 {
     SIMPLE_MAJORITY,
-    ACCUMULATED_RESPONSE
+    ACCUMULATED_RESPONSE,
+    STUBBORN
 };
 
 inline const char* label(StrategyName s)
@@ -12,5 +13,6 @@ inline const char* label(StrategyName s)
     {
         case StrategyName::SIMPLE_MAJORITY:               return "SIMPLE_MAJORITY";
         case StrategyName::ACCUMULATED_RESPONSE:          return "ACCUMULATED_RESPONSE";
+        case StrategyName::STUBBORN:                      return "STUBBORN";
     }
 }

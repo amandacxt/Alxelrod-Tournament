@@ -5,7 +5,7 @@
 
 #include "decision.h"
 
-#if false
+#if true
     #define DEBUG_POINTS(x) std::cout << x << std::endl
 #else
     #define DEBUG_POINTS(x) ((void)0)
@@ -32,13 +32,16 @@ bool Game::play(std::mt19937& rng)
             auto aShirt = agents[i].shirt();
             auto bShirt = agents[i+1].shirt();
             DEBUG_AGENT_POINTS("Before \n Agent A: " << aShirt << "  Agent B: " << bShirt << "\n");
+
             chooseShirt(agents[i], agents[i + 1], round, rng);
             updateShirtPoints(aShirt, agents[i].shirt());
             updateShirtPoints(bShirt, agents[i+1].shirt());
 
+            DEBUG_AGENT_POINTS("\n   Agent A is Stubborn : " << agents[i].isStubborn() << "\n");
             DEBUG_AGENT_POINTS("\n   Agent A Blue : " << agents[i].bluePoints() << " Red : " << agents[i].redPoints() << "\n");
+            DEBUG_AGENT_POINTS("\n   Agent B is Stubborn : " << agents[i+1].isStubborn() << "\n");
             DEBUG_AGENT_POINTS("\n   Agent B Blue : " << agents[i+1].bluePoints() << " Red : " << agents[i+1].redPoints() << "\n");
-            DEBUG_POINTS("After \n Agent A: " << agents[i].shirt() << "  Agent B: " << agents[i+1].shirt() << "\n"
+            DEBUG_AGENT_POINTS("After \n Agent A: " << agents[i].shirt() << "  Agent B: " << agents[i+1].shirt() << "\n"
                          << " Blue Points: " << m_blue << "  Red Points: " << m_red << "\n");
         }
         ++round;
@@ -66,11 +69,24 @@ std::vector<Agent> Game::createAgents(std::mt19937& rng)
     {
         auto agent = Agent(i);
         auto shirt = getShirtRandom(0.5, rng);
+        auto isStubborn = getStubbornessRandom(0.1, rng);
+        
+        if (isStubborn && shirt == Shirt::BLUE) 
+        {
+            ++m_blueStubborns;
+        }
+        if (isStubborn && shirt == Shirt::RED) 
+        {
+            ++m_redStubborns;
+        }
+
         agent.changeShirt(shirt);
+        agent.setSttuborn(isStubborn);
         shirt == Shirt::BLUE ? ++m_blue : ++m_red;
         agents.push_back(agent);
     }
 
+    DEBUG_POINTS(" N BLUE STUBBORNS : " << m_blueStubborns << " N RED STUBBORNS : " << m_redStubborns << "\n");
     DEBUG_POINTS(" START BLUE : " << m_blue << " START RED : " << m_red << "\n");
 
     return agents;

@@ -18,4 +18,8 @@ namespace strategies
 
     /* Choose the colors with which the agent matched the most with other agents*/
     void runAccumulatedResponse(Agent& a, Agent& b);
+
+    /* Stubborn agents dont change their shirt color.
+       Not stubborn agents change their color accordingly to accumulated response rule */
+    void runStubborn(Agent& a, Agent& b);
 };

@@ -56,7 +56,7 @@ A game stops when everybody has the same colour (consensus) or when the maximum 
 | Name (`--mod`) | Effect |
 |---|---|
 | `none` | Base game |
-| `stubborn` | Each agent is stubborn with probability 0.1 (drawn at creation) and never changes colour |
+| `stubborn` | Each agent is stubborn with probability 0.05 (drawn at creation) and never changes colour |
 | `memory` | Agents forget their history (points reset to 0) every `--period` rounds |
 
 ## Fixed protocol

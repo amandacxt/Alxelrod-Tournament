@@ -4,7 +4,7 @@
 # A generic build template for C/C++ programs
 
 # executable name
-EXE = tp
+EXE = tp1
 
 # C compiler
 CC = gcc
